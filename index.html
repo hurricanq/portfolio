@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Your Name – Game Designer</title>
+    <meta
+      name="claude:search"
+      content="Dark portfolio website for a game designer with lime-green accents, condensed uppercase headlines mixed with italic serif words, stat tiles, service cards, skill bars, a project grid, testimonials and a contact form. Modeled on a UI/UX designer portfolio template."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Playfair+Display:ital,wght@1,500&family=Figtree:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101010;
+        --card: #222222;
+        --card2: #2b2b2b;
+        --line: #333;
+        --text: #fff;
+        --muted: #a9a9a9;
+        --lime: #c8f43a;
+        --display: "Bricolage Grotesque", "Arial Narrow", sans-serif;
+        --serif: "Playfair Display", Georgia, serif;
+        --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+        scroll-behavior: smooth;
+        overflow-x: hidden;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: inherit;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 400 1rem/1.65 var(--body);
+        overflow-x: hidden;
+      }
+      a {
+        color: inherit;
+      }
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 24px;
+        position: relative;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--display);
+        text-transform: uppercase;
+        line-height: 1.05;
+        margin: 0;
+      }
+      em {
+        font-family: var(--serif);
+        font-style: italic;
+        font-weight: 500;
+        text-transform: none;
+      }
+      .star {
+        position: absolute;
+        width: 150px;
+        color: var(--lime);
+        pointer-events: none;
+        z-index: 0;
+      }
+      .label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--lime);
+        font-size: 0.85rem;
+        margin-bottom: 14px;
+      }
+      .label svg {
+        width: 14px;
+        height: 14px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 20px;
+        background: var(--lime);
+        color: #101010;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 0;
+        cursor: pointer;
+        font-family: var(--body);
+      }
+      .btn.ghost {
+        background: var(--card2);
+        color: var(--text);
+      }
+      .btn:hover {
+        filter: brightness(1.08);
+      }
+      section {
+        padding: 88px 0;
+        position: relative;
+      }
+      .center {
+        text-align: center;
+      }
+      .center .label {
+        justify-content: center;
+      }
+      h2 {
+        font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+      }
+
+      /* nav */
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 0;
+        position: relative;
+        z-index: 2;
+      }
+      .logo {
+        font-family: var(--display);
+        font-weight: 800;
+        font-size: 1.2rem;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: uppercase;
+      }
+      .logo svg {
+        width: 22px;
+        color: var(--lime);
+      }
+      .nav nav {
+        display: flex;
+        gap: 26px;
+        font-size: 0.92rem;
+      }
+      .nav nav a {
+        text-decoration: none;
+        color: var(--muted);
+      }
+      .nav nav a:hover {
+        color: var(--lime);
+      }
+
+      /* hero */
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 24px;
+        align-items: center;
+        padding: 40px 0 70px;
+        position: relative;
+        z-index: 1;
+      }
+      .portrait {
+        position: relative;
+        aspect-ratio: 1;
+        max-width: 380px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .portrait .arc {
+        position: absolute;
+        inset: 18% 4% 0;
+        border: 2px solid #fff;
+        border-bottom: 0;
+        border-radius: 50% 50% 0 0;
+        display: grid;
+        place-items: end center;
+        overflow: hidden;
+      }
+      .portrait .arc span {
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-align: center;
+        padding-bottom: 30%;
+        line-height: 1.4;
+      }
+      .badge {
+        position: absolute;
+        top: 0;
+        left: 30%;
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        border: 2px solid var(--lime);
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+      }
+      .badge svg.ring {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        animation: spin 18s linear infinite;
+      }
+      .badge .dot {
+        width: 34px;
+        height: 34px;
+        color: var(--lime);
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .hello {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 6.6vw, 4.2rem);
+        margin-bottom: 18px;
+      }
+      .hero h1 em {
+        display: block;
+        font-size: 1.05em;
+      }
+      .hero p {
+        color: var(--muted);
+        max-width: 30em;
+        margin: 0 0 26px;
+      }
+      .btns {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      /* about */
+      .about {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .about p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        max-width: 26em;
+        margin: 16px 0 22px;
+      }
+      .checks {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 20px;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+      }
+      .checks li::before {
+        content: "✓ ";
+        color: var(--lime);
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .stat {
+        background: var(--card);
+        padding: 26px 14px;
+        text-align: center;
+      }
+      .stat strong {
+        display: block;
+        font-family: var(--display);
+        font-size: 2rem;
+      }
+      .stat span {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .stat:nth-child(2) {
+        transform: translateY(-14px);
+      }
+      .stat:nth-child(3) {
+        transform: translateY(14px);
+      }
+
+      /* services */
+      .services {
+        background: #171717;
+        border-block: 1px solid var(--line);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 18px;
+        margin-top: 44px;
+        text-align: left;
+      }
+      .svc {
+        grid-column: span 2;
+        background: var(--card);
+        padding: 24px;
+        border-top: 1px solid var(--card2);
+      }
+      .svc:nth-child(-n + 2) {
+        grid-column: span 3;
+      }
+      .ico {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--lime);
+        color: var(--lime);
+        display: grid;
+        place-items: center;
+        margin-bottom: 56px;
+        font-size: 1.1rem;
+      }
+      .svc h3 {
+        font-size: 1.05rem;
+        margin-bottom: 8px;
+      }
+      .svc p {
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin: 0 0 16px;
+      }
+      .svc .more {
+        display: inline-block;
+        background: var(--card2);
+        padding: 6px 12px;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .svc:hover .more {
+        background: var(--lime);
+        color: #101010;
+      }
+
+      /* skills */
+      .skills {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .bars {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      .bar {
+        background: var(--card);
+        padding: 14px;
+      }
+      .bar.full {
+        grid-column: 1/-1;
+      }
+      .bar div.top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .track {
+        height: 5px;
+        background: var(--card2);
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        background: var(--lime);
+      }
+      .skills p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        max-width: 30em;
+        margin: 16px 0 22px;
+      }
+
+      /* projects */
+      .pgrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin: 44px 0 36px;
+        text-align: left;
+      }
+      .proj {
+        grid-column: span 2;
+        background: var(--card);
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+      }
+      .proj:nth-child(n + 4) {
+        grid-column: span 3;
+      }
+      .shot {
+        aspect-ratio: 16/10;
+        background: linear-gradient(135deg, #2c2c2c, #191919);
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-align: center;
+        padding: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+      .shot b {
+        position: absolute;
+        inset: 0;
+        background: rgba(16, 16, 16, 0.78);
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .shot b span {
+        width: 74px;
+        height: 74px;
+        border-radius: 50%;
+        background: var(--lime);
+        color: #101010;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+      }
+      .proj:hover .shot b,
+      .proj:focus-within .shot b {
+        opacity: 1;
+      }
+      .proj h3 {
+        font-size: 1rem;
+        margin: 14px 4px 4px;
+      }
+      .proj p {
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin: 0 4px 10px;
+      }
+      .tags {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin: auto 4px 6px;
+      }
+      .tags span {
+        font-size: 0.7rem;
+        border: 1px solid var(--line);
+        padding: 2px 8px;
+        color: var(--lime);
+      }
+
+      /* testimonials */
+      .quote {
+        background: var(--card);
+        max-width: 760px;
+        margin: 44px auto 0;
+        padding: 32px;
+        text-align: left;
+        display: grid;
+        grid-template-columns: 1fr 160px;
+        gap: 28px;
+        align-items: center;
+      }
+      .stars {
+        color: var(--lime);
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+      }
+      .quote blockquote {
+        margin: 0 0 18px;
+        font-size: 0.98rem;
+      }
+      .quote cite {
+        font-style: normal;
+        font-weight: 600;
+        display: block;
+        margin-bottom: 14px;
+      }
+      .arrows {
+        display: flex;
+        gap: 8px;
+      }
+      .arrows button {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 0;
+        background: var(--lime);
+        color: #101010;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+      .arrows button:first-child {
+        background: #3a4a12;
+        color: var(--lime);
+      }
+      .avatar {
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--card2);
+        display: grid;
+        place-items: center;
+        color: var(--muted);
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      /* contact */
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: start;
+      }
+      .contact > div > p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        max-width: 26em;
+        margin: 16px 0 24px;
+      }
+      .cbox {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .cbox a {
+        background: var(--card);
+        padding: 16px;
+        text-decoration: none;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .cbox a b {
+        display: block;
+        color: var(--text);
+        text-transform: uppercase;
+        font-size: 0.85rem;
+      }
+      .msg {
+        background: var(--card);
+        padding: 26px;
+      }
+      .msg h3 {
+        font-size: 1.1rem;
+        margin-bottom: 16px;
+      }
+      .f {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .msg input,
+      .msg textarea {
+        width: 100%;
+        background: var(--card2);
+        border: 1px solid var(--line);
+        color: var(--text);
+        padding: 11px 12px;
+        font: inherit;
+        font-size: 0.88rem;
+      }
+      .msg .w {
+        grid-column: 1/-1;
+      }
+      .msg textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .msg .btn {
+        justify-self: end;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 30px 0 44px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      footer .soc {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+      }
+      footer .soc a {
+        background: var(--card);
+        padding: 8px 16px;
+        text-decoration: none;
+        font-size: 0.8rem;
+      }
+      footer .soc a:hover {
+        background: var(--lime);
+        color: #101010;
+      }
+
+      @media (max-width: 780px) {
+        .hero,
+        .about,
+        .skills,
+        .contact,
+        .quote {
+          grid-template-columns: 1fr;
+        }
+        .nav nav {
+          gap: 14px;
+          font-size: 0.85rem;
+        }
+        .svc,
+        .svc:nth-child(-n + 2),
+        .proj,
+        .proj:nth-child(n + 4) {
+          grid-column: 1/-1;
+        }
+        .star {
+          width: 90px;
+        }
+        .avatar {
+          width: 120px;
+          order: -1;
+        }
+        .stat:nth-child(n) {
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .badge svg.ring {
+          animation: none;
+        }
+        .shot b {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="ast" viewBox="0 0 100 100">
+        <g
+          fill="none"
+          stroke="currentColor"
+          stroke-width="5"
+          stroke-linejoin="miter"
+        >
+          <path
+            d="M42 4h16v34l30-18 8 14-30 18 30 18-8 14-30-18v34H42V62L12 80 4 66l30-18L4 30l8-14 30 18z"
+          />
+        </g>
+      </symbol>
+    </svg>
+
+    <div class="wrap">
+      <header class="nav">
+        <a class="logo" href="#top"
+          ><svg viewBox="0 0 100 100"><use href="#ast" /></svg>Portfolio</a
+        >
+        <nav aria-label="Main">
+          <a href="#about">About</a><a href="#services">Focus</a
+          ><a href="#work">Work</a><a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <svg class="star" style="right: -60px; top: 360px" viewBox="0 0 100 100">
+        <use href="#ast" />
+      </svg>
+
+      <div class="hero" id="top">
+        <div class="portrait">
+          <div class="arc">
+            <span>Add your photo<br />here</span>
+          </div>
+          <div class="badge" aria-hidden="true">
+            <svg class="ring" viewBox="0 0 100 100">
+              <defs>
+                <path
+                  id="circ"
+                  d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"
+                />
+              </defs>
+              <text font-size="9.5" fill="#c8f43a" letter-spacing="1.6">
+                <textPath href="#circ">
+                  PLAYTEST · ITERATE · SHIP · PLAYTEST · ITERATE ·
+                </textPath>
+              </text>
+            </svg>
+            <svg
+              class="dot"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="hello">👋 <span>Hi, I’m Nguyễn Đăng Khôi</span></div>
+          <h1>A game designer <em>&amp; prototyper</em></h1>
+          <p>
+            I design systems, levels and game feel for mobile and Roblox games.
+            I build fast prototypes, run playtests early, and keep the changes
+            players actually feel. Open to intern/fresher roles.
+          </p>
+          <div class="btns">
+            <a class="btn" href="#">Download CV</a>
+            <a class="btn ghost" href="#work">▶ See my work</a>
+          </div>
+        </div>
+      </div>
+
+      <section id="about" style="padding-top: 40px">
+        <div class="about">
+          <div>
+            <div class="label">
+              <svg viewBox="0 0 100 100"><use href="#ast" /></svg>About me
+            </div>
+            <h2>Designing play that <em>sticks</em></h2>
+            <p>
+              I am a passionate gamer with extensive experience across various
+              genres. I also possess strong analytical skills, often exploring
+              the reasons why certain games become popular and well-loved by
+              players. I have a solid understanding of player
+              psychology-specifically, what appeals to different age groups.
+            </p>
+            <ul class="checks">
+              <li>Systems design</li>
+              <li>Level design</li>
+              <li>Game feel</li>
+              <li>Documentation</li>
+            </ul>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <strong>[12]</strong><span>Prototypes built</span>
+            </div>
+            <div class="stat">
+              <strong>[4]</strong><span>Shipped projects</span>
+            </div>
+            <div class="stat">
+              <strong>[60+]</strong><span>Playtest sessions run</span>
+            </div>
+            <div class="stat"><strong>[3]</strong><span>Game jams</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="services" class="services center">
+      <div class="wrap">
+        <div class="label">
+          <svg viewBox="0 0 100 100"><use href="#ast" /></svg>What I do
+        </div>
+        <h2>My design <em>focus</em></h2>
+        <div class="grid">
+          <article class="svc">
+            <div class="ico">⚙</div>
+            <h3>Systems &amp; economy</h3>
+            <p>
+              Core loops, progression, rewards and balance, tuned in
+              spreadsheets and then in engine.
+            </p>
+            <a class="more" href="#work">Read more</a>
+          </article>
+          <article class="svc">
+            <div class="ico">▦</div>
+            <h3>Level design</h3>
+            <p>
+              Layouts that teach, challenge and pace the player, from blockout
+              to polish.
+            </p>
+            <a class="more" href="#work">Read more</a>
+          </article>
+          <article class="svc">
+            <div class="ico">◉</div>
+            <h3>Game feel</h3>
+            <p>
+              Camera, controls, animation timing and feedback that make actions
+              feel good.
+            </p>
+            <a class="more" href="#work">Read more</a>
+          </article>
+          <article class="svc">
+            <div class="ico">✎</div>
+            <h3>Narrative design</h3>
+            <p>
+              Quests, dialogue and environmental storytelling that support the
+              mechanics.
+            </p>
+            <a class="more" href="#work">Read more</a>
+          </article>
+          <article class="svc">
+            <div class="ico">▣</div>
+            <h3>UX &amp; UI</h3>
+            <p>
+              Menus, HUDs and onboarding that players understand without a
+              manual.
+            </p>
+            <a class="more" href="#work">Read more</a>
+          </article>
+          <article class="svc">
+            <div class="ico">❖</div>
+            <h3>Design docs</h3>
+            <p>One-pagers, GDDs and flowcharts a whole team can build from.</p>
+            <a class="more" href="#work">Read more</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap skills">
+        <div class="bars">
+          <div class="bar">
+            <div class="top"><span>Luau</span></div>
+          </div>
+          <div class="bar">
+            <div class="top"><span>C#</span></div>
+          </div>
+          <div class="bar">
+            <div class="top">
+              <span>Roblox Studio</span>
+            </div>
+          </div>
+          <div class="bar">
+            <div class="top"><span>Unity</span></div>
+          </div>
+          <div class="bar">
+            <div class="top"><span>Visual Studio Code</span></div>
+          </div>
+          <div class="bar">
+            <div class="top"><span>Git, GitHub</span></div>
+          </div>
+          <div class="bar">
+            <div class="top"><span>Claude</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="label">
+            <svg viewBox="0 0 100 100"><use href="#ast" /></svg>My skills
+          </div>
+          <h2>Tools and <em>experience</em></h2>
+          <p>
+            Replace the percentages with levels that are true for you. Pick the
+            tools you would be happy to be tested on in an interview.
+          </p>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="center" style="padding-top: 20px">
+      <div class="wrap">
+        <div class="label">
+          <svg viewBox="0 0 100 100"><use href="#ast" /></svg>Featured projects
+        </div>
+        <h2>Selected <em>projects</em></h2>
+        <div class="pgrid">
+          <article class="proj">
+            <div class="shot">
+              <b><span>View File</span></b>
+            </div>
+            <h3>Game Design Document (GDD) for Block Blast</h3>
+            <p>[What you analysed and what you found.]</p>
+            <div class="tags"><span>GDD</span></div>
+          </article>
+          <article class="proj">
+            <div class="shot">
+              <b><span>View File</span></b>
+            </div>
+            <h3>Game Design Document (GDD) for Subway Surfers</h3>
+            <p>[One line on the design goal and your role.]</p>
+            <div class="tags"><span>GDD</span></div>
+          </article>
+        </div>
+        <a class="btn" href="#">View more projects</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap contact">
+        <div>
+          <div class="label">
+            <svg viewBox="0 0 100 100"><use href="#ast" /></svg>Contact
+          </div>
+          <h2>Let’s make something <em>fun</em></h2>
+          <p>
+            Hiring for a design role or running a jam? Send a message and I’ll
+            reply within a day.
+          </p>
+          <div class="cbox">
+            <a href="mailto:nguyenkhoi200455@gmail.com"
+              ><b>Email</b>nguyenkhoi200455@gmail.com</a
+            >
+          </div>
+          <a class="btn" href="#">Download CV</a>
+        </div>
+        <div class="msg">
+          <h3>Leave a message</h3>
+          <div class="f">
+            <input id="fn" placeholder="Full name" aria-label="Full name" />
+            <input
+              id="fe"
+              type="email"
+              placeholder="Email address"
+              aria-label="Email address"
+            />
+            <input
+              id="fs"
+              class="w"
+              placeholder="Subject"
+              aria-label="Subject"
+            />
+            <textarea
+              id="fm"
+              class="w"
+              placeholder="Message"
+              aria-label="Message"
+            ></textarea>
+            <button class="btn w" id="send" type="button">Send message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div class="soc"><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+        © 2026 Nguyễn Đăng Khôi. All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var q = [
+            [
+              "“Add a real quote from a teammate, lead or professor about how you work and what you contributed.”",
+              "[Name], [Role] at [Studio]",
+            ],
+            [
+              "“A second quote works well if it speaks to a different strength, such as communication or iteration.”",
+              "[Name], [Role] at [Studio]",
+            ],
+          ],
+          i = 0,
+          t = document.getElementById("qt"),
+          n = document.getElementById("qn");
+        function show() {
+          t.textContent = q[i][0];
+          n.textContent = q[i][1];
+        }
+        document.getElementById("prev").onclick = function () {
+          i = (i + q.length - 1) % q.length;
+          show();
+        };
+        document.getElementById("next").onclick = function () {
+          i = (i + 1) % q.length;
+          show();
+        };
+        show();
+        document.getElementById("send").onclick = function () {
+          var b =
+            document.getElementById("fm").value +
+            "\n\n" +
+            document.getElementById("fn").value +
+            " (" +
+            document.getElementById("fe").value +
+            ")";
+          location.href =
+            "mailto:you@example.com?subject=" +
+            encodeURIComponent(document.getElementById("fs").value) +
+            "&body=" +
+            encodeURIComponent(b);
+        };
+      })();
+    </script>
+  </body>
+</html>
